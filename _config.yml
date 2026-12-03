@@ -29,7 +29,10 @@ search_enabled: false
 # button that would point at last year's (closed) event.
 registration_url:
 volunteer_url:
-call_for_speakers_url:
+call_for_speakers_url: https://sessionize.com/orlando-code-camp-2027/
+# Closing date for the call for speakers, shown on the banner as
+# "Submissions close <date>." Leave blank to leave that sentence out.
+call_for_speakers_closes: "February 28, 2027"
 
 # Sessionize ids for the upcoming event. Leave a value blank until the event
 # exists on Sessionize; while it is blank the page shows a "coming soon" note.
