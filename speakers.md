@@ -9,6 +9,8 @@ nav_exclude: true
 {% assign sessionize_embed_id = site.sessionize_embed_id | strip %}
 {% assign call_for_speakers_url = site.call_for_speakers_url | strip %}
 
+{% include call-for-speakers-banner.html %}
+
 {% if sessionize_embed_id != "" %}
 {% comment %}
 Add the 2027 keynote card here once it is announced, as a

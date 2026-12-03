@@ -1,3 +1,14 @@
+{% comment %}
+Call for Speakers banner. Renders nothing at all (markup and styles) while
+site.call_for_speakers_url is blank, so clearing that one key removes it from
+every page that includes it. Pass container=true on pages whose content is not
+already inside a .container, so the banner matches the page's content width.
+site.call_for_speakers_closes, when set, adds the "Submissions close" sentence.
+{% endcomment %}
+{%- assign call_for_speakers_url = site.call_for_speakers_url | strip -%}
+{%- assign call_for_speakers_closes = site.call_for_speakers_closes | strip -%}
+{%- if call_for_speakers_url != "" -%}
+{% if include.container %}<div class="container">{% endif %}
 <!-- Call for Speakers Banner - Dark Theme -->
 <div class="cfs-banner">
   <div class="cfs-banner-header">
@@ -24,16 +35,15 @@
 
   <div class="cfs-banner-footer">
     <p class="cfs-banner-details">April 17th &bull; Seminole State College</p>
-    {% assign call_for_speakers_url = site.call_for_speakers_url | strip %}
-    {% if call_for_speakers_url != "" %}
+    {% if call_for_speakers_closes != "" %}
+    <p class="cfs-banner-details cfs-banner-deadline">Submissions close {{ call_for_speakers_closes }}.</p>
+    {% endif %}
     <a href="{{ call_for_speakers_url }}" target="_blank" rel="noopener" class="cfs-banner-cta">
       Submit Your Session
     </a>
-    {% else %}
-    <p class="cfs-banner-details">Session submissions open soon.</p>
-    {% endif %}
   </div>
 </div>
+{% if include.container %}</div>{% endif %}
 
 <style>
 /* Call for Speakers Banner - Dark Theme */
@@ -103,11 +113,15 @@
   margin-bottom: var(--spacing-1);
 }
 
-.cfs-banner-title {
+/* h2 plus two classes so this outranks the page layout's `.prose h2` rule
+   (margin, padding, bottom border) when the banner sits inside .prose. */
+.cfs-banner h2.cfs-banner-title {
   font-size: var(--font-size-2xl) !important;
   font-weight: var(--font-weight-extrabold);
   color: var(--color-text-primary);
   margin: 0;
+  padding: 0;
+  border-bottom: none;
   line-height: 1.2;
 }
 
@@ -138,6 +152,10 @@
   font-weight: var(--font-weight-semibold);
   color: var(--color-text-secondary);
   margin-bottom: var(--spacing-4);
+}
+
+.cfs-banner-deadline {
+  color: var(--color-accent-primary);
 }
 
 .cfs-banner-cta {
@@ -204,3 +222,4 @@
   }
 }
 </style>
+{%- endif -%}

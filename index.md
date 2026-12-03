@@ -52,6 +52,8 @@ nav_exclude: true
   </div>
 </section>
 
+{% include call-for-speakers-banner.html container=true %}
+
 <!-- Countdown Section -->
 {% include countdown.html %}
 
