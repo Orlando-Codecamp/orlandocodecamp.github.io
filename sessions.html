@@ -71,6 +71,7 @@ bookend_events:
 
 {% assign sessionize_agenda_id = site.sessionize_agenda_id | strip %}
 {% assign sessionize_location_question_id = site.sessionize_location_question_id | strip %}
+{% include call-for-speakers-banner.html container=true %}
 {% if sessionize_agenda_id != "" %}
 <div id="agenda-app" data-api-id="{{ sessionize_agenda_id }}" data-session-threshold="50"{% if sessionize_location_question_id != "" %} data-location-question-id="{{ sessionize_location_question_id }}"{% endif %}>
   <div class="agenda-loading">
