@@ -1,0 +1,25 @@
+hall9k-task-record: 1
+task-id: 01a23966-fad0-745f-8ddc-df0c71c9468d
+project: orlando-codecamp-jekyll
+type: feature
+pre-approved: off
+external-reference: github:Orlando-Codecamp/orlandocodecamp.github.io#81
+objective: Visitors to the Orlando Code Camp home, sessions, and speakers pages see that the 2027 call for speakers is open, when it closes, and a button that takes them to the Sessionize submission page
+criteria:
+  - _config.yml sets call_for_speakers_url to https://sessionize.com/orlando-code-camp-2027/.
+  - _config.yml adds a call_for_speakers_closes key set to "February 28, 2027". When it is set, the banner shows the sentence "Submissions close February 28, 2027." built from that key, and the date does not appear as literal text in _includes/call-for-speakers-banner.html. When the key is blank, the banner still renders but leaves out that sentence.
+  - |-
+    The banner appears exactly once on each of three pages: on the home page (index.md) directly after the hero section and before the countdown; on the sessions page (sessions.html) above the agenda or its coming-soon note; and on the speakers page (speakers.md) above the existing content. On the home and sessions pages it sits inside a .container element, so it is no wider than the page's other content.
+  - The banner's Submit Your Session button links to call_for_speakers_url with target="_blank" and rel="noopener".
+  - When call_for_speakers_url is blank, none of the three pages contains the banner's markup or its style block. The include itself makes this decision, and its "Session submissions open soon." fallback is removed. Clearing that one key removes the banner from all three pages with no other edit.
+  - On /speakers/, while sessionize_embed_id is blank, the info box keeps its existing sentence. With the URL set, it reads "Want to speak? The call for speakers is open now." and the link opens the Sessionize URL in a new tab. With the URL blank, it reads "The call for speakers has not opened yet." The page carries no other call-for-speakers text beyond the banner and this sentence.
+  - |-
+    No page gains a nav_order or loses nav_exclude: true, so the top navigation built by _includes/nav.html lists the same pages as before.
+  - LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 bundle exec jekyll build succeeds.
+dependencies: []
+origin-owner-fingerprint: c8f5c85900dac9911ce1ada43484dc7bf91a2a3e86efa8812d9f84cfd25bf2ac
+origin-node: 01a00d41-5b80-753d-a3f1-070b25e490e4
+origin-node-name: Hallmamac-Max36
+origin-branch: task/71c9468d-visitors-to-the-orlando-code-c
+published: 2026-12-03 01:00:02Z
+context: The operator opened the Orlando Code Camp 2027 call for speakers on Sessionize at https://sessionize.com/orlando-code-camp-2027/ (open November 17, 2026 through February 28, 2027 at 11:59 PM Eastern; event April 17, 2027 at Seminole State College, Sanford). The site already has a blank call_for_speakers_url key in _config.yml and a finished banner include, _includes/call-for-speakers-banner.html, but no page includes the banner, so filling in the URL today would only change one sentence on /speakers/. The operator wants the banner on the home page plus the sessions page and the speakers page; the sessions page is already in the top navigation and leads to the speakers page, so no new nav item is wanted. The banner currently falls back to 'Session submissions open soon.' when the URL is blank; on the pages it is newly placed on, it should instead not render at all when the URL is blank. Match the site's existing dark theme and the banner's existing styling.
