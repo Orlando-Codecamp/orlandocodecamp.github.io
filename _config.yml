@@ -44,13 +44,21 @@ sessionize_embed_id:
 sessionize_agenda_id:
 sessionize_location_question_id:
 
-# Sponsorship pricing on /become-a-sponsor/. Set show_sponsor_pricing to true
-# once this year's prices and deadline dates are final: it shows the pricing
-# rows, the additional opportunity prices, the early-payment note, and the
-# Important Deadlines section (update the dates there first). Set
-# show_sponsor_claims to true to mark each additional opportunity "Claimed by"
-# the sponsor in _data/sponsors.yml whose sponsorType matches it.
-show_sponsor_pricing: false
+# Sponsor flags for /become-a-sponsor/.
+# show_sponsor_pricing: set to true once this year's prices and deadline dates
+#   are final. It shows the pricing rows in the benefits table, the Important
+#   Deadlines section with its payment note, and (when opportunities are shown)
+#   the additional opportunity prices and their early-payment note. While it is
+#   false, a "pricing is being finalized" notice shows instead. Update the date
+#   thresholds at the top of become-a-sponsor.md first.
+# show_sponsor_opportunities: set to true to show the Additional Sponsorship
+#   Opportunities section, built from _data/sponsor_opportunities.yml. While it
+#   is false, the whole section is hidden.
+# show_sponsor_claims: set to true to mark each additional opportunity "Claimed
+#   by" the sponsor in _data/sponsors.yml whose sponsorType matches it. It only
+#   has an effect while show_sponsor_opportunities is true.
+show_sponsor_pricing: true
+show_sponsor_opportunities: false
 show_sponsor_claims: false
 
 # Build settings

@@ -152,6 +152,7 @@ nav_exclude: true
 </div>
 {% endunless %}
 
+{% if site.show_sponsor_opportunities %}
 <hr>
 
 <h2>Additional Sponsorship Opportunities</h2>
@@ -189,6 +190,7 @@ nav_exclude: true
 
 {% if site.show_sponsor_pricing %}
 <p class="text-muted text-sm mt-4"><em>Please note: these sponsorships are for specific budget items, so we can no longer offer early-payment discounts on additional sponsorship opportunities due to increased costs in recent years.</em></p>
+{% endif %}
 {% endif %}
 
 <hr>
