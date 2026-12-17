@@ -7,10 +7,16 @@ nav_exclude: true
 ---
 
 {% assign now = site.time | date: "%s" | plus: 0 %}
-{% assign after_jan31 = "2027-02-01" | date: "%s" | plus: 0 %}
+{% comment %}Each after_* value is the first day after the date it names: a deadline or price window is expired once now reaches it.{% endcomment %}
+{% assign after_dec31 = "2027-01-01" | date: "%s" | plus: 0 %}
+{% assign after_jan30 = "2027-01-31" | date: "%s" | plus: 0 %}
 {% assign after_feb28 = "2027-03-01" | date: "%s" | plus: 0 %}
-{% assign after_mar11 = "2027-03-12" | date: "%s" | plus: 0 %}
-{% assign after_mar28 = "2027-03-29" | date: "%s" | plus: 0 %}
+{% assign after_mar16 = "2027-03-17" | date: "%s" | plus: 0 %}
+{% assign after_mar30 = "2027-03-31" | date: "%s" | plus: 0 %}
+{% assign after_mar31 = "2027-04-01" | date: "%s" | plus: 0 %}
+{% assign after_apr3 = "2027-04-04" | date: "%s" | plus: 0 %}
+{% assign after_apr10 = "2027-04-11" | date: "%s" | plus: 0 %}
+{% capture sponsor_pdf_url %}{{ "/assets/doc/Orlando-Code-Camp-2027-Sponsor-Info.pdf" | relative_url }}{% endcapture %}
 
 <div class="sponsor-info-page">
 
@@ -18,7 +24,10 @@ nav_exclude: true
   <h3 class="banner-title">19th Annual Orlando Code Camp</h3>
   <p class="banner-description">April 17th, 2027 &mdash; Seminole State College, Sanford, FL</p>
   <p class="text-muted mb-4">Join us in supporting Central Florida's largest free developer conference.</p>
-  <a href="mailto:sponsors@orlandocodecamp.com" class="btn btn-primary btn-lg">Get in Touch</a>
+  <div class="sponsor-banner-actions">
+    <a href="mailto:sponsors@orlandocodecamp.com" class="btn btn-primary btn-lg">Get in Touch</a>
+    <a href="{{ sponsor_pdf_url }}" class="btn btn-secondary btn-lg">Sponsor Information (PDF)</a>
+  </div>
 </div>
 
 <h2>Event Overview</h2>
@@ -90,7 +99,7 @@ nav_exclude: true
         <td class="check-cell"><span class="check-mark">&#10003;</span></td>
       </tr>
       <tr>
-        <td>Sponsor booth in Common Area</td>
+        <td>Sponsor table in Common Area</td>
         <td class="check-cell"></td>
         <td class="check-cell"><span class="check-mark">&#10003;</span></td>
         <td class="check-cell"><span class="check-mark">&#10003;</span></td>
@@ -104,14 +113,14 @@ nav_exclude: true
         <td class="check-cell"><span class="check-mark">&#10003;</span></td>
       </tr>
       <tr>
-        <td>Speaking time during keynote</td>
+        <td>Invitation to a fancy Speaker Party (night before event)</td>
         <td class="check-cell"></td>
         <td class="check-cell"></td>
         <td class="check-cell"><span class="check-mark">&#10003;</span></td>
         <td class="check-cell"><span class="check-mark">&#10003;</span></td>
       </tr>
       <tr>
-        <td>Invitation to Speaker Party</td>
+        <td>Speaking time during keynote</td>
         <td class="check-cell"></td>
         <td class="check-cell"></td>
         <td class="check-cell"></td>
@@ -120,26 +129,26 @@ nav_exclude: true
     </tbody>
     {% if site.show_sponsor_pricing %}
     <tfoot>
-      <tr class="pricing-row discount-row{% if now >= after_jan31 %} discount-expired{% else %} discount-active{% endif %}">
-        <td>Until Jan 31st {% if now >= after_jan31 %}<span class="discount-badge expired">Expired</span>{% else %}<span class="discount-badge active">20% off &mdash; Act now!</span>{% endif %}</td>
-        <td class="price-cell">$600</td>
-        <td class="price-cell">$1,200</td>
-        <td class="price-cell">$1,800</td>
+      <tr class="pricing-row discount-row{% if now >= after_dec31 %} discount-expired{% else %} discount-active{% endif %}">
+        <td>Until Dec 31st {% if now >= after_dec31 %}<span class="discount-badge expired">Expired</span>{% else %}<span class="discount-badge active">20% off: Act now!</span>{% endif %}<span class="pricing-terms">20% off, Net 30</span></td>
+        <td class="price-cell">$800</td>
+        <td class="price-cell">$1,600</td>
         <td class="price-cell">$2,400</td>
+        <td class="price-cell">$3,200</td>
       </tr>
-      <tr class="pricing-row discount-row{% if now >= after_feb28 %} discount-expired{% elsif now >= after_jan31 %} discount-active{% endif %}">
-        <td>Feb 1st &ndash; Feb 28th {% if now >= after_feb28 %}<span class="discount-badge expired">Expired</span>{% elsif now >= after_jan31 %}<span class="discount-badge active">10% off &mdash; Act now!</span>{% else %}<span class="discount-badge">10% off</span>{% endif %}</td>
-        <td class="price-cell">$675</td>
-        <td class="price-cell">$1,350</td>
-        <td class="price-cell">$2,025</td>
+      <tr class="pricing-row discount-row{% if now >= after_feb28 %} discount-expired{% elsif now >= after_dec31 %} discount-active{% endif %}">
+        <td>Jan 1st to Feb 28th {% if now >= after_feb28 %}<span class="discount-badge expired">Expired</span>{% elsif now >= after_dec31 %}<span class="discount-badge active">10% off: Act now!</span>{% else %}<span class="discount-badge">10% off</span>{% endif %}<span class="pricing-terms">10% off, Net 30</span></td>
+        <td class="price-cell">$900</td>
+        <td class="price-cell">$1,800</td>
         <td class="price-cell">$2,700</td>
+        <td class="price-cell">$3,600</td>
       </tr>
-      <tr class="pricing-row">
-        <td>Mar 1st and after</td>
-        <td class="price-cell">$750</td>
-        <td class="price-cell">$1,500</td>
-        <td class="price-cell">$2,250</td>
+      <tr class="pricing-row discount-row{% if now >= after_mar16 %} discount-expired{% elsif now >= after_feb28 %} discount-active{% endif %}">
+        <td>Mar 1st to Mar 16th {% if now >= after_mar16 %}<span class="discount-badge expired">Expired</span>{% elsif now >= after_feb28 %}<span class="discount-badge active">Act now!</span>{% endif %}<span class="pricing-terms">No discount, Net 14</span></td>
+        <td class="price-cell">$1,000</td>
+        <td class="price-cell">$2,000</td>
         <td class="price-cell">$3,000</td>
+        <td class="price-cell">$4,000</td>
       </tr>
     </tfoot>
     {% endif %}
@@ -202,28 +211,44 @@ nav_exclude: true
   <div class="schedule-overview">
     <div class="schedule-item">
       <span class="schedule-time">7:30 AM</span>
-      <span class="schedule-desc">Registration opens</span>
+      <span class="schedule-desc">Registration opens, breakfast, sponsor setup begins</span>
     </div>
     <div class="schedule-item">
-      <span class="schedule-time">8:00 AM</span>
-      <span class="schedule-desc">Keynote begins</span>
+      <span class="schedule-time">8:00 to 9:15 AM</span>
+      <span class="schedule-desc">Keynote (J building) with speaking time for Platinum sponsors, sponsor setup continues</span>
     </div>
     <div class="schedule-item">
-      <span class="schedule-time">9:30 AM</span>
-      <span class="schedule-desc">Sessions begin</span>
+      <span class="schedule-time">9:30 to 11:20 AM</span>
+      <span class="schedule-desc">2 morning sessions</span>
     </div>
     <div class="schedule-item">
-      <span class="schedule-time">4:20 PM</span>
-      <span class="schedule-desc">Last session ends</span>
+      <span class="schedule-time">11:20 AM to 12:15 PM</span>
+      <span class="schedule-desc">Lunch</span>
     </div>
     <div class="schedule-item">
-      <span class="schedule-time">After</span>
-      <span class="schedule-desc">Closing remarks &amp; prize raffles</span>
+      <span class="schedule-time">12:15 to 2:05 PM</span>
+      <span class="schedule-desc">2 early afternoon sessions</span>
+    </div>
+    <div class="schedule-item">
+      <span class="schedule-time">2:05 to 2:30 PM</span>
+      <span class="schedule-desc">Break</span>
+    </div>
+    <div class="schedule-item">
+      <span class="schedule-time">2:30 to 4:20 PM</span>
+      <span class="schedule-desc">2 late afternoon sessions, common area tear down during the last session</span>
+    </div>
+    <div class="schedule-item">
+      <span class="schedule-time">4:30 PM to end</span>
+      <span class="schedule-desc">Raffle (Silver and above) and closing</span>
+    </div>
+    <div class="schedule-item">
+      <span class="schedule-time">6:00 PM</span>
+      <span class="schedule-desc">Attendee Party (nearby)</span>
     </div>
   </div>
 </div>
 
-<p>Sessions run for <strong>50 minutes</strong> with <strong>10-minute breaks</strong> in between, giving attendees time to visit sponsor booths. Breakfast, refreshments, and lunch are provided on site. The evening before, there is a VIP party for speakers, organizers, and volunteers. After the event, there is a networking party for attendees.</p>
+<p>Sessions run for <strong>50 minutes</strong> with <strong>10-minute breaks</strong> inside three 2-session blocks. A lunch break and an afternoon break give attendees time to visit sponsors. Breakfast, lunch, snacks, and drinks are provided on site. After the event, there is a networking party for everyone.</p>
 
 <hr>
 
@@ -232,31 +257,33 @@ nav_exclude: true
 <div class="event-highlight mb-6">
   <span class="highlight-icon">&#128197;</span>
   <div class="highlight-content">
-    Upon arrival, sponsors will be greeted by a volunteer and directed to their booth where a <strong>table and 2 chairs</strong> will be provided. All sponsors should bring marketing materials and be prepared to man their booth for the duration of the event.
+    Silver and above sponsors get a standard <strong>6-ft folding table and 2 chairs</strong> in the common area of the UP building, where attendees pass through all day after the keynote ends. All sponsors should bring the marketing materials and swag for their table and have someone at the table for the whole event.
   </div>
 </div>
 
 <div class="info-card mb-6">
   <h3 class="info-card-title">What to Bring</h3>
+  <p class="text-muted text-sm">The organizers have a standing policy of not sharing attendees' personal data directly with anyone, so we recommend bringing these for your table:</p>
   <ul class="entrance-list">
     <li>Business cards</li>
-    <li>Pens</li>
     <li>Branded swag</li>
     <li>Banner / sign</li>
     <li>Raffle prize</li>
   </ul>
-  <p class="text-muted text-sm mt-4">We recommend having a raffle prize for your table to assist in collecting business cards and contact information. Prizes will be announced during closing remarks.</p>
-</div>
-
-<div class="banner banner-warning mb-6">
-  <strong>Attendee bags:</strong> Items must be provided 2 weeks prior to the event. Please limit marketing material to one piece of paper. One or more additional small branded items can also be included.
+  <p class="text-muted text-sm mt-4">A raffle prize at your table helps you collect business cards and contact information. If you are giving away a prize in the closing raffle, let us know by the last session block. You will get a chance to speak before your prize is given away, and you choose whether the winners are drawn from your own entries or from the general pool.</p>
 </div>
 
 <div class="banner banner-info mb-6">
-  <strong>Logos:</strong> Please email us your logo at least 1 month before the event to be included in all marketing. We require a <strong>vector (SVG)</strong> logo for T-shirts and printed materials, and a <strong>PNG or JPEG</strong> logo for the website and emails (PNG preferred for transparency).
+  <strong>Special requests:</strong> Send special requests, such as additional chairs, to <a href="mailto:sponsors@orlandocodecamp.com">sponsors@orlandocodecamp.com</a> at least 2 weeks before the event.
 </div>
 
-<p class="text-muted text-sm"><em>Please note: the organizers have a standing policy of not sharing attendees' personal data directly with anyone.</em></p>
+<div class="banner banner-warning mb-6">
+  <strong>Attendee bags:</strong> Please limit marketing material to one piece of paper. One or more additional small branded items can also be included. Items are due by April 10.
+</div>
+
+<div class="banner banner-info mb-6">
+  <strong>Logos:</strong> Please email us your logos as soon as possible so we can announce your sponsorship on the event site and social media and include your logo on the event T-shirt. We require a <strong>vector (SVG or EPS)</strong> logo for T-shirts, signs, and other printed materials, and one or more <strong>PNG or JPEG</strong> logos for the website, social media, and emails. The deadline is March 31.
+</div>
 
 {% if site.show_sponsor_pricing %}
 <hr>
@@ -264,50 +291,112 @@ nav_exclude: true
 <h2>Important Deadlines</h2>
 
 <div class="deadlines-list">
-  <div class="deadline-item{% if now >= after_jan31 %} deadline-expired{% else %} deadline-active{% endif %}">
+  <div class="deadline-item{% if now >= after_dec31 %} deadline-expired{% else %} deadline-active{% endif %}">
     <div class="deadline-date">
-      <span class="deadline-day">Jan 31</span>
+      <span class="deadline-weekday">Thu</span>
+      <span class="deadline-day">Dec 31</span>
     </div>
     <div class="deadline-info">
-      <strong>Last day for 20% early-payment discount</strong>
-      <span class="text-muted">Bronze, Silver, Gold, and Platinum</span>
+      <strong>Last day for invoicing with the 20% early discount (Net 30)</strong>
+      <span class="text-muted">Level: All</span>
     </div>
-    {% if now >= after_jan31 %}<span class="discount-badge expired">Expired</span>{% else %}<span class="discount-badge active">Act now!</span>{% endif %}
+    {% if now >= after_dec31 %}<span class="discount-badge expired">Expired</span>{% else %}<span class="discount-badge active">Act now!</span>{% endif %}
   </div>
 
-  <div class="deadline-item{% if now >= after_feb28 %} deadline-expired{% elsif now >= after_jan31 %} deadline-active{% endif %}">
+  <div class="deadline-item{% if now >= after_jan30 %} deadline-expired{% elsif now >= after_dec31 %} deadline-active{% endif %}">
     <div class="deadline-date">
+      <span class="deadline-weekday">Sat</span>
+      <span class="deadline-day">Jan 30</span>
+    </div>
+    <div class="deadline-info">
+      <strong>Last day for receipt of payment with the 20% early discount</strong>
+      <span class="text-muted">Level: All</span>
+    </div>
+    {% if now >= after_jan30 %}<span class="discount-badge expired">Expired</span>{% elsif now >= after_dec31 %}<span class="discount-badge active">Act now!</span>{% endif %}
+  </div>
+
+  <div class="deadline-item{% if now >= after_feb28 %} deadline-expired{% elsif now >= after_jan30 %} deadline-active{% endif %}">
+    <div class="deadline-date">
+      <span class="deadline-weekday">Sun</span>
       <span class="deadline-day">Feb 28</span>
     </div>
     <div class="deadline-info">
-      <strong>Last day for 10% early-payment discount</strong>
-      <span class="text-muted">Bronze, Silver, Gold, and Platinum</span>
+      <strong>Last day for invoicing with the 10% discount (Net 30)</strong>
+      <span class="text-muted">Level: All</span>
     </div>
-    {% if now >= after_feb28 %}<span class="discount-badge expired">Expired</span>{% elsif now >= after_jan31 %}<span class="discount-badge active">Act now!</span>{% endif %}
+    {% if now >= after_feb28 %}<span class="discount-badge expired">Expired</span>{% elsif now >= after_jan30 %}<span class="discount-badge active">Act now!</span>{% endif %}
   </div>
 
-  <div class="deadline-item{% if now >= after_mar11 %} deadline-expired{% elsif now >= after_feb28 %} deadline-active{% endif %}">
+  <div class="deadline-item{% if now >= after_mar16 %} deadline-expired{% elsif now >= after_feb28 %} deadline-active{% endif %}">
     <div class="deadline-date">
-      <span class="deadline-day">Mar 11</span>
+      <span class="deadline-weekday">Tue</span>
+      <span class="deadline-day">Mar 16</span>
     </div>
     <div class="deadline-info">
-      <strong>Logo submission deadline</strong>
-      <span class="text-muted">SVG for print, PNG/JPEG for web &mdash; Silver and above</span>
+      <strong>Last day for invoicing at full rate (Net 14)</strong>
+      <span class="text-muted">Level: All</span>
     </div>
-    {% if now >= after_mar11 %}<span class="discount-badge expired">Expired</span>{% elsif now >= after_feb28 %}<span class="discount-badge active">Coming up!</span>{% endif %}
+    {% if now >= after_mar16 %}<span class="discount-badge expired">Expired</span>{% elsif now >= after_feb28 %}<span class="discount-badge active">Act now!</span>{% endif %}
   </div>
 
-  <div class="deadline-item{% if now >= after_mar28 %} deadline-expired{% elsif now >= after_mar11 %} deadline-active{% endif %}">
+  <div class="deadline-item{% if now >= after_mar30 %} deadline-expired{% elsif now >= after_mar16 %} deadline-active{% endif %}">
     <div class="deadline-date">
-      <span class="deadline-day">Mar 28</span>
+      <span class="deadline-weekday">Tue</span>
+      <span class="deadline-day">Mar 30</span>
+      <span class="deadline-countdown">18 days out</span>
     </div>
     <div class="deadline-info">
-      <strong>Booth requests &amp; attendee bag materials due</strong>
-      <span class="text-muted">All special requests and marketing materials must be received</span>
+      <strong>Last day for receipt of payment with the 10% early discount</strong>
+      <strong>Last day for receipt of payment at full rate</strong>
+      <span class="text-muted">Level: All</span>
     </div>
-    {% if now >= after_mar28 %}<span class="discount-badge expired">Expired</span>{% elsif now >= after_mar11 %}<span class="discount-badge active">Coming up!</span>{% endif %}
+    {% if now >= after_mar30 %}<span class="discount-badge expired">Expired</span>{% elsif now >= after_mar16 %}<span class="discount-badge active">Act now!</span>{% endif %}
+  </div>
+
+  <div class="deadline-item{% if now >= after_mar31 %} deadline-expired{% elsif now >= after_mar30 %} deadline-active{% endif %}">
+    <div class="deadline-date">
+      <span class="deadline-weekday">Wed</span>
+      <span class="deadline-day">Mar 31</span>
+      <span class="deadline-countdown">17 days out</span>
+    </div>
+    <div class="deadline-info">
+      <strong>Last day for the SVG logo for T-shirts and printed materials</strong>
+      <strong>Last day for the PNG or JPEG logo for the website and emails</strong>
+      <span class="text-muted">Level: Silver and above</span>
+    </div>
+    {% if now >= after_mar31 %}<span class="discount-badge expired">Expired</span>{% elsif now >= after_mar30 %}<span class="discount-badge active">Coming up!</span>{% endif %}
+  </div>
+
+  <div class="deadline-item{% if now >= after_apr3 %} deadline-expired{% elsif now >= after_mar31 %} deadline-active{% endif %}">
+    <div class="deadline-date">
+      <span class="deadline-weekday">Sat</span>
+      <span class="deadline-day">Apr 3</span>
+      <span class="deadline-countdown">14 days out</span>
+    </div>
+    <div class="deadline-info">
+      <strong>Last day for special requests for sponsor tables, such as additional chairs or other special considerations</strong>
+      <span class="text-muted">Level: Silver and above</span>
+    </div>
+    {% if now >= after_apr3 %}<span class="discount-badge expired">Expired</span>{% elsif now >= after_mar31 %}<span class="discount-badge active">Coming up!</span>{% endif %}
+  </div>
+
+  <div class="deadline-item{% if now >= after_apr10 %} deadline-expired{% elsif now >= after_apr3 %} deadline-active{% endif %}">
+    <div class="deadline-date">
+      <span class="deadline-weekday">Sat</span>
+      <span class="deadline-day">Apr 10</span>
+      <span class="deadline-countdown">7 days out</span>
+    </div>
+    <div class="deadline-info">
+      <strong>Last day for marketing materials and swag for attendees to be received in Orlando</strong>
+      <span class="text-muted">Level: Bronze and above</span>
+    </div>
+    {% if now >= after_apr10 %}<span class="discount-badge expired">Expired</span>{% elsif now >= after_apr3 %}<span class="discount-badge active">Coming up!</span>{% endif %}
   </div>
 </div>
+
+<p class="text-muted text-sm">The shipping address for materials is in the <a href="{{ sponsor_pdf_url }}">Sponsor Information PDF</a>. You can also email <a href="mailto:sponsors@orlandocodecamp.com">sponsors@orlandocodecamp.com</a> to ask for it.</p>
+
+<p class="text-muted text-sm"><em>We offer discounts with longer payment terms to encourage our sponsors to pay early, which helps with our budgeting. As a non-profit event, we need all payments processed into our bank account ahead of time to buy supplies and pay our vendors on event day or before.</em></p>
 {% endif %}
 
 <hr>
@@ -320,7 +409,10 @@ nav_exclude: true
   <div class="info-card info-card-highlight text-center mb-6">
     <h4 class="info-card-title">Email Us</h4>
     <p><a href="mailto:sponsors@orlandocodecamp.com">sponsors@orlandocodecamp.com</a></p>
+    <p><a href="{{ sponsor_pdf_url }}" class="btn btn-secondary">Sponsor Information (PDF)</a></p>
   </div>
+
+  <p class="text-muted text-sm">Orlando Code Camp, Inc. is a 501(c)(3) non-profit organization. Our IRS determination letter is available on request.</p>
 </div>
 
 </div>

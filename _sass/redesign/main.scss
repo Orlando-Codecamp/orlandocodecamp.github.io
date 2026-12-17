@@ -683,6 +683,13 @@
   }
 
   // Sponsorship levels table
+  .sponsor-banner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-3);
+  }
+
   .sponsor-levels-table-wrapper {
     overflow-x: auto;
     margin: var(--spacing-6) 0;
@@ -761,6 +768,13 @@
 
     .discount-row td {
       border-top: none;
+    }
+
+    .pricing-terms {
+      display: block;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-normal);
+      color: var(--color-text-muted);
     }
 
     // Active discount — highlighted to draw attention
@@ -945,6 +959,13 @@
   .schedule-item {
     display: flex;
     align-items: center;
+
+    @include mobile-only {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--spacing-1);
+    }
+
     gap: var(--spacing-4);
     padding: var(--spacing-2) 0;
     border-bottom: 1px solid var(--color-border-default);
@@ -959,8 +980,12 @@
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-semibold);
     color: var(--color-accent-primary);
-    min-width: 80px;
+    min-width: 180px;
     flex-shrink: 0;
+
+    @include mobile-only {
+      min-width: 0;
+    }
   }
 
   .schedule-desc {
@@ -977,6 +1002,7 @@
 
   .deadline-item {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     gap: var(--spacing-4);
     padding: var(--spacing-4);
@@ -1045,9 +1071,23 @@
     color: var(--color-accent-primary);
   }
 
+  .deadline-weekday,
+  .deadline-countdown {
+    display: block;
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+  }
+
+  .deadline-weekday {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
   .deadline-info {
     display: flex;
     flex-direction: column;
+    flex: 1 1 200px;
+    min-width: 0;
     gap: var(--spacing-1);
 
     strong {
