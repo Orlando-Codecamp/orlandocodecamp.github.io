@@ -1,0 +1,45 @@
+hall9k-task-record: 1
+task-id: 01a281b0-0d51-77bd-8822-4c5b353b951c
+project: orlando-codecamp-jekyll
+type: feature
+pre-approved: off
+external-reference: github:Orlando-Codecamp/orlandocodecamp.github.io#85
+objective: A visitor to /become-a-sponsor/ sees each pricing window and deadline marked active or expired for today's date in Eastern time, no matter how long ago the site was last built
+criteria:
+  - Every pricing row and every deadline entry in the built page (_site/become-a-sponsor/index.html) carries its boundary dates as data attributes holding ISO dates (YYYY-MM-DD). Each attribute holds the first day of the state it starts (the day an entry becomes active, where it has such a day, and the day it becomes Expired). The attributes are rendered from the same Liquid values the build-time conditions use, so each boundary date is written exactly once in become-a-sponsor.md.
+  - A script loaded only on /become-a-sponsor/ recomputes the state of every pricing row and deadline entry when the page loads. After it runs, the classes on each row and entry, and the presence, position among its sibling elements, classes, and text of each discount-badge span, are identical to what the build-time Liquid conditions give when site.time is noon Eastern on the same date. Every badge text the script writes is read from the built page, and the script file itself contains no badge wording (no "Expired", no "Act now!", no "Coming up!", no discount percentage).
+  - |-
+    "Today" is the current calendar date in the America/New_York time zone, obtained through Intl.DateTimeFormat with that time zone, not from the viewer's local date and not from UTC. A window or deadline whose last day is date D stays active through the end of D in Eastern time and shows Expired from the start of the next Eastern day. This is checked by reading the script.
+  - When the page's host name is exactly localhost or 127.0.0.1, a today=YYYY-MM-DD query parameter replaces the current date so states can be inspected. A value that is not a valid date in that form is ignored. On any other host name the parameter is ignored. This is checked by reading the host name condition in the script.
+  - |-
+    On a locally served build, the design review drive loads the page with each of these dates and confirms the states. today=2026-12-31: the "Until Dec 31st" row is active with "20% off" and "Act now!", the "Jan 1st to Feb 28th" row shows the plain "10% off" badge, the "Mar 1st to Mar 16th" row has no badge, the Dec 31 deadline is the active entry, and nothing is Expired. today=2027-01-01: the first row is Expired, the second row is active with "Act now!", the Dec 31 deadline is Expired, and Jan 30 is the active entry. today=2027-03-01: the first two rows are Expired, the third row is active with "Act now!", the Dec 31, Jan 30, and Feb 28 deadlines are Expired, and Mar 16 is the active entry. today=2027-03-17: all three rows are Expired, the Mar 16 deadline is Expired, and Mar 30 is the active entry. today=2027-03-31: the Mar 30 deadline is Expired, and Mar 31 is the active entry with "Coming up!". today=2027-04-11: all three rows and all eight deadlines are Expired and no entry is active.
+  - With JavaScript disabled, the page shows the build-time states exactly as it did before this task, and no row or entry is hidden, empty, or missing its badge because the script did not run.
+  - The script makes no network request, depends on no library, and writes nothing to the console during normal operation. If Intl time zone support is missing, a data attribute cannot be parsed, or the page has no pricing rows or deadline entries, it leaves the page untouched rather than throwing.
+  - The Pages workflow file under .github/workflows/ is not modified, no schedule or other automation is added, and no timezone key is added to _config.yml. No file is changed outside become-a-sponsor.md and one new script under assets/js/.
+  - LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 bundle exec jekyll build succeeds.
+dependencies: [01a28197-7c91-7652-ab20-6a197d8db001]
+origin-owner-fingerprint: c8f5c85900dac9911ce1ada43484dc7bf91a2a3e86efa8812d9f84cfd25bf2ac
+origin-node: 01a00d41-5b80-753d-a3f1-070b25e490e4
+origin-node-name: Hallmamac-Max36
+origin-branch: task/353b951c-a-visitor-to-become-a-sponsor
+published: 2026-12-27 14:08:55Z
+context: |-
+  The sponsor page marks each pricing window and each deadline as active or expired. Those states are worked out when Jekyll builds the site, by comparing `site.time` with Liquid date thresholds assigned at the top of `become-a-sponsor.md`. The site is rebuilt only when something is pushed to `main`, so a "20% off, Act now!" badge keeps showing after its deadline until the next push. The thresholds are also parsed in the build machine's time zone, which is UTC on GitHub's builder, so even a fresh build of the public site flips the evening before: at 7 PM Eastern during standard time, and at 8 PM Eastern once daylight time starts on March 14, 2027.
+
+  This task fixes both by re-evaluating the states in the visitor's browser. The build-time rendering stays as the fallback for visitors without JavaScript.
+
+  How the site deploys, which rules out a scheduled rebuild: GitHub Pages is set to deploy from the `main` branch with GitHub's built-in build. `.github/workflows/pages.yml` has never run, because its push trigger is the literal template placeholder `$default-branch`. Do not repair or extend that workflow here.
+
+  Where to work:
+
+  - `become-a-sponsor.md`: the thresholds, the three pricing rows in the table footer, and the eight entries in the Important Deadlines list. The task this one is blocked by rewrites those rows and entries for 2027, so read the file as it stands after that change rather than relying on line numbers.
+  - The states to reproduce are the ones the Liquid conditions already express: the classes `discount-active`, `discount-expired`, `deadline-active`, and `deadline-expired`, and the `discount-badge` spans with their text. The script should toggle and rewrite those, not introduce parallel markup.
+  - Existing script conventions: `_layouts/default.html` loads `assets/js/main.js` on every page, and `sessions.html` shows the pattern for a page-specific script (its `<script>` tag near the end of the file, which is only emitted once an agenda id is configured). `_layouts/default.html` also renders a `scripts` front matter value after `main.js`; no page uses it yet, and front matter is not run through Liquid, so a value there has to be a literal tag. `_includes/clock02.html` is a legacy include that nothing uses, so do not copy it. `assets/js/agenda/ics.js` already uses the `America/New_York` time zone through `Intl`.
+
+  Boundaries:
+
+  - Every class the script toggles is already styled in `_sass/redesign/main.scss`, so no stylesheet change is needed.
+  - The states in the criteria assume the task this one is blocked by has shipped with `show_sponsor_pricing: true`; both sections are hidden when that flag is false.
+  - The only dates this task may write are the ones already in the page. If a date looks wrong, report it instead of changing it.
+  - The local-only `today` override exists so the states can be checked without changing a machine's clock. It must not work on the public host, where it would let anyone produce a link that shows an expired discount as active.
+  - In text this task writes, do not introduce em dashes, either as the character or as `&mdash;`.
