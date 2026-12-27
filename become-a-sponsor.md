@@ -6,16 +6,28 @@ description: "Partner with Orlando Code Camp 2027 and connect with 400+ develope
 nav_exclude: true
 ---
 
-{% assign now = site.time | date: "%s" | plus: 0 %}
-{% comment %}Each after_* value is the first day after the date it names: a deadline or price window is expired once now reaches it.{% endcomment %}
-{% assign after_dec31 = "2027-01-01" | date: "%s" | plus: 0 %}
-{% assign after_jan30 = "2027-01-31" | date: "%s" | plus: 0 %}
-{% assign after_feb28 = "2027-03-01" | date: "%s" | plus: 0 %}
-{% assign after_mar16 = "2027-03-17" | date: "%s" | plus: 0 %}
-{% assign after_mar30 = "2027-03-31" | date: "%s" | plus: 0 %}
-{% assign after_mar31 = "2027-04-01" | date: "%s" | plus: 0 %}
-{% assign after_apr3 = "2027-04-04" | date: "%s" | plus: 0 %}
-{% assign after_apr10 = "2027-04-11" | date: "%s" | plus: 0 %}
+{% assign now = site.time | date: "%Y-%m-%d" %}
+{% comment %}
+Each after_* value is the first day after the date it names: a deadline or price window is expired once now reaches it.
+All of these are ISO dates, so comparing them as text also compares them as dates.
+The conditions below set each state for the day the site was built. The data attributes carry the same dates and badge
+texts to assets/js/sponsor-deadlines.js, which sets each state again for today's date in Eastern time. A row or entry
+without data-active-from is active until it expires, and one without data-badge-upcoming has no badge before it is active.
+{% endcomment %}
+{% assign after_dec31 = "2027-01-01" %}
+{% assign after_jan30 = "2027-01-31" %}
+{% assign after_feb28 = "2027-03-01" %}
+{% assign after_mar16 = "2027-03-17" %}
+{% assign after_mar30 = "2027-03-31" %}
+{% assign after_mar31 = "2027-04-01" %}
+{% assign after_apr3 = "2027-04-04" %}
+{% assign after_apr10 = "2027-04-11" %}
+{% assign badge_expired = "Expired" %}
+{% assign badge_act_now = "Act now!" %}
+{% assign badge_coming_up = "Coming up!" %}
+{% assign badge_20_off_act_now = "20% off: Act now!" %}
+{% assign badge_10_off_act_now = "10% off: Act now!" %}
+{% assign badge_10_off = "10% off" %}
 {% capture sponsor_pdf_url %}{{ "/assets/doc/Orlando-Code-Camp-2027-Sponsor-Info.pdf" | relative_url }}{% endcapture %}
 
 <div class="sponsor-info-page">
@@ -129,22 +141,22 @@ nav_exclude: true
     </tbody>
     {% if site.show_sponsor_pricing %}
     <tfoot>
-      <tr class="pricing-row discount-row{% if now >= after_dec31 %} discount-expired{% else %} discount-active{% endif %}">
-        <td>Until Dec 31st {% if now >= after_dec31 %}<span class="discount-badge expired">Expired</span>{% else %}<span class="discount-badge active">20% off: Act now!</span>{% endif %}<span class="pricing-terms">20% off, Net 30</span></td>
+      <tr class="pricing-row discount-row{% if now >= after_dec31 %} discount-expired{% else %} discount-active{% endif %}" data-expired-from="{{ after_dec31 }}" data-badge-active="{{ badge_20_off_act_now }}" data-badge-expired="{{ badge_expired }}">
+        <td>Until Dec 31st {% if now >= after_dec31 %}<span class="discount-badge expired">{{ badge_expired }}</span>{% else %}<span class="discount-badge active">{{ badge_20_off_act_now }}</span>{% endif %}<span class="pricing-terms">20% off, Net 30</span></td>
         <td class="price-cell">$800</td>
         <td class="price-cell">$1,600</td>
         <td class="price-cell">$2,400</td>
         <td class="price-cell">$3,200</td>
       </tr>
-      <tr class="pricing-row discount-row{% if now >= after_feb28 %} discount-expired{% elsif now >= after_dec31 %} discount-active{% endif %}">
-        <td>Jan 1st to Feb 28th {% if now >= after_feb28 %}<span class="discount-badge expired">Expired</span>{% elsif now >= after_dec31 %}<span class="discount-badge active">10% off: Act now!</span>{% else %}<span class="discount-badge">10% off</span>{% endif %}<span class="pricing-terms">10% off, Net 30</span></td>
+      <tr class="pricing-row discount-row{% if now >= after_feb28 %} discount-expired{% elsif now >= after_dec31 %} discount-active{% endif %}" data-active-from="{{ after_dec31 }}" data-expired-from="{{ after_feb28 }}" data-badge-upcoming="{{ badge_10_off }}" data-badge-active="{{ badge_10_off_act_now }}" data-badge-expired="{{ badge_expired }}">
+        <td>Jan 1st to Feb 28th {% if now >= after_feb28 %}<span class="discount-badge expired">{{ badge_expired }}</span>{% elsif now >= after_dec31 %}<span class="discount-badge active">{{ badge_10_off_act_now }}</span>{% else %}<span class="discount-badge">{{ badge_10_off }}</span>{% endif %}<span class="pricing-terms">10% off, Net 30</span></td>
         <td class="price-cell">$900</td>
         <td class="price-cell">$1,800</td>
         <td class="price-cell">$2,700</td>
         <td class="price-cell">$3,600</td>
       </tr>
-      <tr class="pricing-row discount-row{% if now >= after_mar16 %} discount-expired{% elsif now >= after_feb28 %} discount-active{% endif %}">
-        <td>Mar 1st to Mar 16th {% if now >= after_mar16 %}<span class="discount-badge expired">Expired</span>{% elsif now >= after_feb28 %}<span class="discount-badge active">Act now!</span>{% endif %}<span class="pricing-terms">No discount, Net 14</span></td>
+      <tr class="pricing-row discount-row{% if now >= after_mar16 %} discount-expired{% elsif now >= after_feb28 %} discount-active{% endif %}" data-active-from="{{ after_feb28 }}" data-expired-from="{{ after_mar16 }}" data-badge-active="{{ badge_act_now }}" data-badge-expired="{{ badge_expired }}">
+        <td>Mar 1st to Mar 16th {% if now >= after_mar16 %}<span class="discount-badge expired">{{ badge_expired }}</span>{% elsif now >= after_feb28 %}<span class="discount-badge active">{{ badge_act_now }}</span>{% endif %}<span class="pricing-terms">No discount, Net 14</span></td>
         <td class="price-cell">$1,000</td>
         <td class="price-cell">$2,000</td>
         <td class="price-cell">$3,000</td>
@@ -291,7 +303,7 @@ nav_exclude: true
 <h2>Important Deadlines</h2>
 
 <div class="deadlines-list">
-  <div class="deadline-item{% if now >= after_dec31 %} deadline-expired{% else %} deadline-active{% endif %}">
+  <div class="deadline-item{% if now >= after_dec31 %} deadline-expired{% else %} deadline-active{% endif %}" data-expired-from="{{ after_dec31 }}" data-badge-active="{{ badge_act_now }}" data-badge-expired="{{ badge_expired }}">
     <div class="deadline-date">
       <span class="deadline-weekday">Thu</span>
       <span class="deadline-day">Dec 31</span>
@@ -300,10 +312,10 @@ nav_exclude: true
       <strong>Last day for invoicing with the 20% early discount (Net 30)</strong>
       <span class="text-muted">Level: All</span>
     </div>
-    {% if now >= after_dec31 %}<span class="discount-badge expired">Expired</span>{% else %}<span class="discount-badge active">Act now!</span>{% endif %}
+    {% if now >= after_dec31 %}<span class="discount-badge expired">{{ badge_expired }}</span>{% else %}<span class="discount-badge active">{{ badge_act_now }}</span>{% endif %}
   </div>
 
-  <div class="deadline-item{% if now >= after_jan30 %} deadline-expired{% elsif now >= after_dec31 %} deadline-active{% endif %}">
+  <div class="deadline-item{% if now >= after_jan30 %} deadline-expired{% elsif now >= after_dec31 %} deadline-active{% endif %}" data-active-from="{{ after_dec31 }}" data-expired-from="{{ after_jan30 }}" data-badge-active="{{ badge_act_now }}" data-badge-expired="{{ badge_expired }}">
     <div class="deadline-date">
       <span class="deadline-weekday">Sat</span>
       <span class="deadline-day">Jan 30</span>
@@ -312,10 +324,10 @@ nav_exclude: true
       <strong>Last day for receipt of payment with the 20% early discount</strong>
       <span class="text-muted">Level: All</span>
     </div>
-    {% if now >= after_jan30 %}<span class="discount-badge expired">Expired</span>{% elsif now >= after_dec31 %}<span class="discount-badge active">Act now!</span>{% endif %}
+    {% if now >= after_jan30 %}<span class="discount-badge expired">{{ badge_expired }}</span>{% elsif now >= after_dec31 %}<span class="discount-badge active">{{ badge_act_now }}</span>{% endif %}
   </div>
 
-  <div class="deadline-item{% if now >= after_feb28 %} deadline-expired{% elsif now >= after_jan30 %} deadline-active{% endif %}">
+  <div class="deadline-item{% if now >= after_feb28 %} deadline-expired{% elsif now >= after_jan30 %} deadline-active{% endif %}" data-active-from="{{ after_jan30 }}" data-expired-from="{{ after_feb28 }}" data-badge-active="{{ badge_act_now }}" data-badge-expired="{{ badge_expired }}">
     <div class="deadline-date">
       <span class="deadline-weekday">Sun</span>
       <span class="deadline-day">Feb 28</span>
@@ -324,10 +336,10 @@ nav_exclude: true
       <strong>Last day for invoicing with the 10% discount (Net 30)</strong>
       <span class="text-muted">Level: All</span>
     </div>
-    {% if now >= after_feb28 %}<span class="discount-badge expired">Expired</span>{% elsif now >= after_jan30 %}<span class="discount-badge active">Act now!</span>{% endif %}
+    {% if now >= after_feb28 %}<span class="discount-badge expired">{{ badge_expired }}</span>{% elsif now >= after_jan30 %}<span class="discount-badge active">{{ badge_act_now }}</span>{% endif %}
   </div>
 
-  <div class="deadline-item{% if now >= after_mar16 %} deadline-expired{% elsif now >= after_feb28 %} deadline-active{% endif %}">
+  <div class="deadline-item{% if now >= after_mar16 %} deadline-expired{% elsif now >= after_feb28 %} deadline-active{% endif %}" data-active-from="{{ after_feb28 }}" data-expired-from="{{ after_mar16 }}" data-badge-active="{{ badge_act_now }}" data-badge-expired="{{ badge_expired }}">
     <div class="deadline-date">
       <span class="deadline-weekday">Tue</span>
       <span class="deadline-day">Mar 16</span>
@@ -336,10 +348,10 @@ nav_exclude: true
       <strong>Last day for invoicing at full rate (Net 14)</strong>
       <span class="text-muted">Level: All</span>
     </div>
-    {% if now >= after_mar16 %}<span class="discount-badge expired">Expired</span>{% elsif now >= after_feb28 %}<span class="discount-badge active">Act now!</span>{% endif %}
+    {% if now >= after_mar16 %}<span class="discount-badge expired">{{ badge_expired }}</span>{% elsif now >= after_feb28 %}<span class="discount-badge active">{{ badge_act_now }}</span>{% endif %}
   </div>
 
-  <div class="deadline-item{% if now >= after_mar30 %} deadline-expired{% elsif now >= after_mar16 %} deadline-active{% endif %}">
+  <div class="deadline-item{% if now >= after_mar30 %} deadline-expired{% elsif now >= after_mar16 %} deadline-active{% endif %}" data-active-from="{{ after_mar16 }}" data-expired-from="{{ after_mar30 }}" data-badge-active="{{ badge_act_now }}" data-badge-expired="{{ badge_expired }}">
     <div class="deadline-date">
       <span class="deadline-weekday">Tue</span>
       <span class="deadline-day">Mar 30</span>
@@ -350,10 +362,10 @@ nav_exclude: true
       <strong>Last day for receipt of payment at full rate</strong>
       <span class="text-muted">Level: All</span>
     </div>
-    {% if now >= after_mar30 %}<span class="discount-badge expired">Expired</span>{% elsif now >= after_mar16 %}<span class="discount-badge active">Act now!</span>{% endif %}
+    {% if now >= after_mar30 %}<span class="discount-badge expired">{{ badge_expired }}</span>{% elsif now >= after_mar16 %}<span class="discount-badge active">{{ badge_act_now }}</span>{% endif %}
   </div>
 
-  <div class="deadline-item{% if now >= after_mar31 %} deadline-expired{% elsif now >= after_mar30 %} deadline-active{% endif %}">
+  <div class="deadline-item{% if now >= after_mar31 %} deadline-expired{% elsif now >= after_mar30 %} deadline-active{% endif %}" data-active-from="{{ after_mar30 }}" data-expired-from="{{ after_mar31 }}" data-badge-active="{{ badge_coming_up }}" data-badge-expired="{{ badge_expired }}">
     <div class="deadline-date">
       <span class="deadline-weekday">Wed</span>
       <span class="deadline-day">Mar 31</span>
@@ -364,10 +376,10 @@ nav_exclude: true
       <strong>Last day for the PNG or JPEG logo for the website and emails</strong>
       <span class="text-muted">Level: Silver and above</span>
     </div>
-    {% if now >= after_mar31 %}<span class="discount-badge expired">Expired</span>{% elsif now >= after_mar30 %}<span class="discount-badge active">Coming up!</span>{% endif %}
+    {% if now >= after_mar31 %}<span class="discount-badge expired">{{ badge_expired }}</span>{% elsif now >= after_mar30 %}<span class="discount-badge active">{{ badge_coming_up }}</span>{% endif %}
   </div>
 
-  <div class="deadline-item{% if now >= after_apr3 %} deadline-expired{% elsif now >= after_mar31 %} deadline-active{% endif %}">
+  <div class="deadline-item{% if now >= after_apr3 %} deadline-expired{% elsif now >= after_mar31 %} deadline-active{% endif %}" data-active-from="{{ after_mar31 }}" data-expired-from="{{ after_apr3 }}" data-badge-active="{{ badge_coming_up }}" data-badge-expired="{{ badge_expired }}">
     <div class="deadline-date">
       <span class="deadline-weekday">Sat</span>
       <span class="deadline-day">Apr 3</span>
@@ -377,10 +389,10 @@ nav_exclude: true
       <strong>Last day for special requests for sponsor tables, such as additional chairs or other special considerations</strong>
       <span class="text-muted">Level: Silver and above</span>
     </div>
-    {% if now >= after_apr3 %}<span class="discount-badge expired">Expired</span>{% elsif now >= after_mar31 %}<span class="discount-badge active">Coming up!</span>{% endif %}
+    {% if now >= after_apr3 %}<span class="discount-badge expired">{{ badge_expired }}</span>{% elsif now >= after_mar31 %}<span class="discount-badge active">{{ badge_coming_up }}</span>{% endif %}
   </div>
 
-  <div class="deadline-item{% if now >= after_apr10 %} deadline-expired{% elsif now >= after_apr3 %} deadline-active{% endif %}">
+  <div class="deadline-item{% if now >= after_apr10 %} deadline-expired{% elsif now >= after_apr3 %} deadline-active{% endif %}" data-active-from="{{ after_apr3 }}" data-expired-from="{{ after_apr10 }}" data-badge-active="{{ badge_coming_up }}" data-badge-expired="{{ badge_expired }}">
     <div class="deadline-date">
       <span class="deadline-weekday">Sat</span>
       <span class="deadline-day">Apr 10</span>
@@ -390,7 +402,7 @@ nav_exclude: true
       <strong>Last day for marketing materials and swag for attendees to be received in Orlando</strong>
       <span class="text-muted">Level: Bronze and above</span>
     </div>
-    {% if now >= after_apr10 %}<span class="discount-badge expired">Expired</span>{% elsif now >= after_apr3 %}<span class="discount-badge active">Coming up!</span>{% endif %}
+    {% if now >= after_apr10 %}<span class="discount-badge expired">{{ badge_expired }}</span>{% elsif now >= after_apr3 %}<span class="discount-badge active">{{ badge_coming_up }}</span>{% endif %}
   </div>
 </div>
 
@@ -416,3 +428,7 @@ nav_exclude: true
 </div>
 
 </div>
+
+{% if site.show_sponsor_pricing %}
+<script src="{{ '/assets/js/sponsor-deadlines.js' | relative_url }}"></script>
+{% endif %}
